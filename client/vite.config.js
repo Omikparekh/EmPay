@@ -7,12 +7,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'https://sloppy-nutrient-roster.ngrok-free.dev',
+        target: 'http://localhost:5000',
         changeOrigin: true,
         secure: false,
-        headers: {
-          'ngrok-skip-browser-warning': 'true',
-        },
       },
     },
   },

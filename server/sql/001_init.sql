@@ -257,3 +257,18 @@ CREATE INDEX IF NOT EXISTS idx_payslips_emp ON payslips(employee_id);
 CREATE INDEX IF NOT EXISTS idx_payruns_company ON payruns(company_id);
 CREATE INDEX IF NOT EXISTS idx_skills_emp ON employee_skills(employee_id);
 CREATE INDEX IF NOT EXISTS idx_certs_emp ON employee_certifications(employee_id);
+
+-- ============================================
+-- 14. NOTIFICATIONS
+-- ============================================
+CREATE TABLE IF NOT EXISTS notifications (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id     UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title       VARCHAR(200) NOT NULL,
+  message     TEXT NOT NULL,
+  type        VARCHAR(50) DEFAULT 'system',
+  is_read     BOOLEAN DEFAULT FALSE,
+  created_at  TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id);

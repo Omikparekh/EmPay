@@ -10,8 +10,16 @@ async function initDb() {
   try {
     const sqlPath = path.join(__dirname, '../../sql/001_init.sql');
     const sql = fs.readFileSync(sqlPath, 'utf-8');
-    await pool.query(sql);
-    console.log('✅ Database initialized successfully');
+    
+    // Split by semicolons to execute queries one by one
+    const queries = sql.split(';').filter(q => q.trim().length > 0);
+    
+    console.log(`⏳ Executing ${queries.length} database initialization steps...`);
+    for (const query of queries) {
+      await pool.query(query);
+    }
+    
+    console.log('✅ Database tables created successfully!');
   } catch (err) {
     console.error('❌ Database initialization failed:', err.message);
   } finally {

@@ -3,6 +3,9 @@ const env = require('./env');
 
 const pool = new Pool({
   connectionString: env.databaseUrl,
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
 
 pool.on('connect', () => {
@@ -10,8 +13,7 @@ pool.on('connect', () => {
 });
 
 pool.on('error', (err) => {
-  console.error('❌ Unexpected PostgreSQL error:', err);
-  process.exit(-1);
+  console.error('❌ Unexpected PostgreSQL idle client error:', err.message);
 });
 
 /**

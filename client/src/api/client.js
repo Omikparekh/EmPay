@@ -9,8 +9,6 @@ async function request(endpoint, options = {}) {
     ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
     // Auth header
     ...(token && { 'Authorization': `Bearer ${token}` }),
-    // Required for ngrok free tier
-    'ngrok-skip-browser-warning': 'true',
     ...options.headers,
   };
 
